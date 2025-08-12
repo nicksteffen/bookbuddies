@@ -88,39 +88,57 @@ export default function ClubLibraryScreen() {
         )
         .eq('club_id', clubId);
 
+      const { data: ratingData, error: ratingsError } = await supabase.rpc(
+        'get_club_book_average_rating',
+        {
+          p_club_id: clubId,
+        },
+      );
+      console.log(
+        'rating data - then use to set club rating, maybe make a map',
+      );
+      console.log(ratingData);
+      console.log(ratingsError);
+      if (ratingsError) {
+        console.error('Error fetching book ratings:', ratingsError);
+      }
+
+      // Create a map of book IDs to average ratings for quick lookup
+      const bookRatingMap = new Map();
+      ratingData?.forEach((rating) => {
+        if (!bookRatingMap.has(rating.book_id)) {
+          bookRatingMap.set(rating.book_id, rating.average_rating || 0);
+        }
+      });
+
       if (bookData) {
-        setBooks(
-          bookData.reduce(
-            (acc, bookItem) => {
-              // Transform the book object once
-              const transformedBook = {
-                ...bookItem.books,
-                clubRating: bookItem.average_rating,
-              } as Book;
+        const organizedBookData: OrganizedBooks = {
+          reading_now: [],
+          read: [],
+          want_to_read: [],
+        };
 
-              // Check the status and push the transformed book to the correct array
-              switch (bookItem.status) {
-                case 'reading_now':
-                  acc.reading_now.push(transformedBook);
-                  break;
-                case 'read':
-                  acc.read.push(transformedBook);
-                  break;
-                case 'want_to_read':
-                  acc.want_to_read.push(transformedBook);
-                  break;
-              }
+        bookData?.forEach((bookItem) => {
+          // Transform the book object once
+          const transformedBook = {
+            ...bookItem.books,
+            clubRating: bookRatingMap.get(bookItem.books.id) || 0,
+          } as unknown as Book;
 
-              return acc; // Always return the accumulator
-            },
-            {
-              // Initial value of the accumulator
-              reading_now: [],
-              read: [],
-              want_to_read: [],
-            },
-          ),
-        );
+          // Check the status and push the transformed book to the correct array
+          switch (bookItem.status) {
+            case 'reading_now':
+              organizedBookData.reading_now.push(transformedBook);
+              break;
+            case 'read':
+              organizedBookData.read.push(transformedBook);
+              break;
+            case 'want_to_read':
+              organizedBookData.want_to_read.push(transformedBook);
+              break;
+          }
+        });
+        setBooks(organizedBookData);
       }
     } catch (error) {
       console.error('Error fetching club books:', error);
@@ -229,6 +247,7 @@ export default function ClubLibraryScreen() {
         initialBooks={books}
         moveBook={moveBook}
         removeBook={removeBook}
+        clubId={clubId}
       />
 
       <BookSelection
