@@ -19,8 +19,6 @@ import {
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Label } from '@/components/ui/label';
 
 // Assuming you have a web-friendly version of this component
 import ReadingListDisplay from '@/components/ReadingListDisplay';
@@ -92,31 +90,22 @@ export default function BookSelectionDialog({
             <p className="text-foreground text-base font-semibold mb-3">
               Add to:
             </p>
-            <RadioGroup
-              value={selectedList || undefined}
-              onValueChange={(value: listType) => setSelectedList(value)}
-              className="flex-row gap-2"
-            >
+            {/* The updated code for the button group */}
+            <div className="flex flex-row gap-2">
               {(['want_to_read', 'reading_now', 'read'] as const).map(
                 (listType) => (
-                  <div key={listType}>
-                    <RadioGroupItem
-                      value={listType}
-                      id={`list-${listType}`}
-                      className="sr-only" // Hide the radio button visually
-                    />
-                    <Label
-                      htmlFor={`list-${listType}`}
-                      className={`flex-row items-center gap-1.5 bg-muted rounded-lg px-3 py-2 cursor-pointer
-                    ${selectedList === listType ? 'bg-primary/10 border border-primary' : ''}
+                  <button
+                    key={listType}
+                    className={`flex-row items-center gap-1.5 bg-muted rounded-lg px-3 py-2 cursor-pointer
+                      ${selectedList === listType ? 'bg-primary/10 border border-primary' : ''}
                     `}
-                    >
-                      <ReadingListDisplay listType={listType} size="small" />
-                    </Label>
-                  </div>
+                    onClick={() => setSelectedList(listType)}
+                  >
+                    <ReadingListDisplay listType={listType} size="small" />
+                  </button>
                 ),
               )}
-            </RadioGroup>
+            </div>
           </div>
         )}
 
