@@ -9,7 +9,8 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.nickmafforti.bookbuddies"
     },
     "web": {
       "bundler": "metro",
@@ -37,6 +38,8 @@
     "updates": {
       "url": "https://u.expo.dev/35cecf53-9bfd-477b-a8ca-ef8c021583e1"
     },
-    "android": {}
+    "android": {
+      "package": "com.nickmafforti.bookbuddies"
+    }
   }
 }

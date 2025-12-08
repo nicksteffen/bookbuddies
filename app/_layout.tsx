@@ -9,7 +9,7 @@ import { WebAlertProvider } from '@/contexts/WebAlertProvider';
 
 export default function RootLayout() {
   useFrameworkReady();
-  
+
   const app = (
     <AuthProvider>
       <Stack screenOptions={{ headerShown: false }}>
@@ -19,13 +19,11 @@ export default function RootLayout() {
       </Stack>
       <StatusBar style="auto" />
     </AuthProvider>
-    )
+  );
 
   if (Platform.OS === 'web') {
-      return <WebAlertProvider>{app}</WebAlertProvider>;
-    } 
+    return <WebAlertProvider>{app}</WebAlertProvider>;
+  }
 
-  return (
-    app
-  );
+  return app;
 }
