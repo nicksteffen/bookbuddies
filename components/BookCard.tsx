@@ -1,16 +1,16 @@
-import { Book } from "@/types/book";
-import { View, Text, Image } from "react-native";
-import StarRating from "./StarRating";
-import { useEffect, useState } from "react";
-import { Link } from "expo-router";
+import { Book } from '@/types/book';
+import { View, Text, Image } from 'react-native';
+import StarRating from './StarRating';
+import { useEffect, useState } from 'react';
+import { Link } from 'expo-router';
 
 interface BookCardProps {
   book: Book;
-  bookRating?: number
+  bookRating?: number;
 }
 
-export default function BookCard({ book, bookRating }: BookCardProps){
-  const [ rating, setRating ] = useState(bookRating || 0);
+export default function BookCard({ book, bookRating }: BookCardProps) {
+  const [rating, setRating] = useState(bookRating || 0);
   useEffect(() => {
     setRating(bookRating || 0);
   }, [book, bookRating]);
@@ -31,9 +31,7 @@ export default function BookCard({ book, bookRating }: BookCardProps){
           {book.title}
         </Text>
         <StarRating rating={rating} />
-        <Text className="text-base text-gray-600 mb-2">
-          {book.author}
-        </Text>
+        <Text className="text-base text-gray-600 mb-2">{book.author}</Text>
         {!!book.page_count && (
           <Text className="text-sm text-gray-400 mb-2">
             {book.page_count} pages
@@ -48,9 +46,6 @@ export default function BookCard({ book, bookRating }: BookCardProps){
           <Text className="text-primary mt-4 font-semibold">View Details</Text>
         </Link>
       </View>
-    </View> 
-    
-    
-   
+    </View>
   );
 }

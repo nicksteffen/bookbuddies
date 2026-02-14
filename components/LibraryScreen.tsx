@@ -13,6 +13,7 @@ import { Book } from '@/types/book';
 import { useState, useEffect } from 'react';
 import BookButtons from './library/BookButtons';
 import { is } from 'date-fns/locale';
+import { Link } from 'expo-router';
 
 interface OrganizedBooks {
   reading_now: Book[];
@@ -35,6 +36,7 @@ interface LibraryScreenProps {
   ) => void;
   removeBook: (bookId: string) => void;
   isAdmin: boolean;
+  clubId?: string;
 }
 
 export default function LibraryScreen({
@@ -42,9 +44,17 @@ export default function LibraryScreen({
   moveBook,
   removeBook,
   isAdmin,
+  clubId,
 }: LibraryScreenProps) {
   const [books, setBooks] = useState<OrganizedBooks>(initialBooks);
   const [isCurrentAdmin, setIsCurrentAdmin] = useState(isAdmin);
+  const [currentClubId, setCurrentClubId] = useState<string | undefined>(
+    clubId,
+  );
+
+  useEffect(() => {
+    setCurrentClubId(clubId);
+  }, [clubId]);
 
   useEffect(() => {
     // Initialize books state with initialBooks
@@ -59,14 +69,25 @@ export default function LibraryScreen({
     return (
       <View key={book.id}>
         <BookCard book={book} bookRating={book.clubRating} />
-        {isCurrentAdmin && (
-          <BookButtons
-            book={book}
-            listType={listType}
-            moveBook={moveBook}
-            removeBook={removeBook}
-          />
-        )}
+        <View className="flex-row items-center gap-2">
+          {isCurrentAdmin && (
+            <BookButtons
+              book={book}
+              listType={listType}
+              moveBook={moveBook}
+              removeBook={removeBook}
+            />
+          )}
+
+          <Link href={`/club/${currentClubId}/book/${book.id}`} asChild>
+            <TouchableOpacity className="bg-amber-600 rounded-md px-3 py-1.5 active:opacity-70">
+              <Text className="text-xs font-semibold text-white">
+                {' '}
+                View Club Discussion{' '}
+              </Text>
+            </TouchableOpacity>
+          </Link>
+        </View>
       </View>
     );
   };
